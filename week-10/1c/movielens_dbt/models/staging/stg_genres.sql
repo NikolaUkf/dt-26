@@ -1,4 +1,4 @@
 SELECT
-    trim(id)::int as genre_id, 
-    trim(name) as genre_name
+    CAST(id AS integer) AS genre_id,
+    name                AS genre_name
 FROM {{ source('bronze', 'genres') }}

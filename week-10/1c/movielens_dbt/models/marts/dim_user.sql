@@ -1,9 +1,10 @@
 SELECT
     u.user_id,
+    u.age,
+    ag.age_group_name,
     u.gender,
     u.zip_code,
-    COALESCE(a.age_group_name, 'unknown') AS age_group,
-    COALESCE(o.occupation_name, 'unknown') AS occupation
+    o.occupation_name
 FROM {{ ref('stg_users') }} u
-LEFT JOIN {{ ref('stg_age_groups') }} a ON a.age_group_id = u.age
 LEFT JOIN {{ ref('stg_occupations') }} o ON o.occupation_id = u.occupation_id
+LEFT JOIN {{ ref('stg_age_groups') }} ag ON ag.age_group_id = u.age

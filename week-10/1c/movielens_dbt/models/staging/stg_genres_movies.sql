@@ -1,5 +1,4 @@
 SELECT
-    trim(id)::int as genre_movie_id, 
-    trim(movie_id)::int as movie_id, 
-    trim(genre_id)::int as genre_id
+    CAST(movie_id AS integer) AS movie_id,
+    CAST(genre_id AS integer) AS genre_id
 FROM {{ source('bronze', 'genres_movies') }}

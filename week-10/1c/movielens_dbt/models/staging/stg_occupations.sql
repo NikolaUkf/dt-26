@@ -1,4 +1,4 @@
-SELECT
-    trim(id)::int as occupation_id, 
-    trim(name) as occupation_name
+SELECT DISTINCT
+    CAST(id AS integer) AS occupation_id,
+    name                AS occupation_name
 FROM {{ source('bronze', 'occupations') }}
