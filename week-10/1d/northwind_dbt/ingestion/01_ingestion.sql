@@ -1,100 +1,116 @@
-\set on_error_stop on 
+\set ON_ERROR_STOP on
 \encoding UTF8
 
-create SCHEMA IF NOT EXISTS bronze;
+BEGIN;
 
-create TABLE if NOT exists bronze.categories(
-    categoryid text,
+CREATE SCHEMA IF NOT EXISTS bronze;
+
+CREATE TABLE IF NOT EXISTS bronze.categories (
+    categoryid TEXT,
     categoryname TEXT,
     description TEXT,
     _source_file TEXT DEFAULT 'categories.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
-CREATE Table if not exists bronze.customers( 
-    customerid text,
-    customername text,
-    contactname text,
-    address text,
-    city text,
-    postalcode text,
-    country text,
+
+CREATE TABLE IF NOT EXISTS bronze.customers (
+    customerid TEXT,
+    customername TEXT,
+    contactname TEXT,
+    address TEXT,
+    city TEXT,
+    postalcode TEXT,
+    country TEXT,
     _source_file TEXT DEFAULT 'customers.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
-CREATE Table if not exists bronze.employees(
-    employeeid text,
-    lastname text,
-    firstname text,
-    birthdate date,
-    photo text,
-    notes text,
+
+CREATE TABLE IF NOT EXISTS bronze.employees (
+    employeeid TEXT,
+    lastname TEXT,
+    firstname TEXT,
+    birthdate DATE,
+    photo TEXT,
+    notes TEXT,
     _source_file TEXT DEFAULT 'employees.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
+);
 
-);
-CREATE Table if not exists bronze.orderdetails(
-    orderdetailid text,
-    orderid text,
-    productid text,
-    quantity text,
+CREATE TABLE IF NOT EXISTS bronze.orderdetails (
+    orderdetailid TEXT,
+    orderid TEXT,
+    productid TEXT,
+    quantity TEXT,
     _source_file TEXT DEFAULT 'orderdetails.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
-CREATE Table if not exists bronze.orders(
-    orderid text,
-    customerid text,
-    employeeid text,
-    orderdate date,
-    shipperid text,
-    _source_file TEXT DEFAULT 'orderdetails.csv',
+
+CREATE TABLE IF NOT EXISTS bronze.orders (
+    orderid TEXT,
+    customerid TEXT,
+    employeeid TEXT,
+    orderdate DATE,
+    shipperid TEXT,
+    _source_file TEXT DEFAULT 'orders.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
-); 
-CREATE Table if not exists bronze.products(
-    productid text,
-    productname text,
-    supplierid text,
-    categoryid text,
-    unit text,
-    price text,
+);
+
+CREATE TABLE IF NOT EXISTS bronze.products (
+    productid TEXT,
+    productname TEXT,
+    supplierid TEXT,
+    categoryid TEXT,
+    unit TEXT,
+    price TEXT,
     _source_file TEXT DEFAULT 'products.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
-
 );
-CREATE Table if not exists bronze.shippers(
-    shipperid text,
-    shippername text,
-    phone text,
+
+CREATE TABLE IF NOT EXISTS bronze.shippers (
+    shipperid TEXT,
+    shippername TEXT,
+    phone TEXT,
     _source_file TEXT DEFAULT 'shippers.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
-CREATE Table if not exists bronze.suppliers(
-    supplierid text,
-    suppliername text,
-    contactname text,
-    address text,
-    postalcode text,
-    country text,
-    phone text,
-    _source_file TEXT DEFAULT 'customers.csv',
+
+CREATE TABLE IF NOT EXISTS bronze.suppliers (
+    supplierid TEXT,
+    suppliername TEXT,
+    contactname TEXT,
+    address TEXT,
+    city TEXT,
+    postalcode TEXT,
+    country TEXT,
+    phone TEXT,
+    _source_file TEXT DEFAULT 'suppliers.csv',
     _loaded_at TIMESTAMPTZ DEFAULT now()
 );
 
-truncate bronze.categories,
-bronze.customers,
-bronze.employees,
-bronze.orderdetails,
-bronze.orders,
-bronze.products,
-bronze.shippers,
-bronze.suppliers;
+TRUNCATE TABLE
+    bronze.categories,
+    bronze.customers,
+    bronze.employees,
+    bronze.orderdetails,
+    bronze.orders,
+    bronze.products,
+    bronze.shippers,
+    bronze.suppliers;
 
-\copy bronze.categories (categoryid,categoryname,description) from 'data/categories.csv' with (format csv, header true);
-\copy bronze.customers (customerid,customername,contactname,address,city,postalcode,country) from 'data/customers.csv' with (format csv, header true);
-\copy bronze.employees (employeeid,lastname,firstname,birthdate,photo,notes) from 'data/employees.csv' with (format csv, header true);
-\copy bronze.orderdetails (orderdetailid,orderid,productid,quantity) from 'data/orderdetails.csv' with (format csv, header true);
-\copy bronze.orders (orderid;customerid,employeeid,orderdate,shipperid) from 'data/orders.csv' with (format csv, header true);
-\copy bronze.products (productid,productname,supplierid,categoryid,unit,price) from 'data/products.csv' with (format csv, header true);
-\copy bronze.shippers (shipperid,shippername,phone) from 'data/shippers.csv' with (format csv, header true);
-\copy bronze.suppliers (supplierid,suppliername,contactname,address,city,postalcode,country,phone) from 'data/suppliers.csv' with (format csv, header true);
+\copy bronze.categories (categoryid, categoryname, description) FROM 'data/categories.csv' WITH (format csv, header true, delimiter ';');
 
-commit;
+\copy bronze.customers (customerid, customername, contactname, address, city, postalcode, country) FROM 'data/customers.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+\copy bronze.employees (employeeid, lastname, firstname, birthdate, photo, notes) FROM 'data/employees.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+\copy bronze.orderdetails (orderdetailid, orderid, productid, quantity) FROM 'data/orderdetails.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+\copy bronze.orders (orderid, customerid, employeeid, orderdate, shipperid) FROM 'data/orders.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+\copy bronze.products (productid, productname, supplierid, categoryid, unit, price) FROM 'data/products.csv' WITH (format csv, header true, delimiter ';');
+
+\copy bronze.shippers (shipperid, shippername, phone) FROM 'data/shippers.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+\copy bronze.suppliers (supplierid, suppliername, contactname, address, city, postalcode, country, phone) FROM 'data/suppliers.csv' WITH (FORMAT CSV, HEADER TRUE, delimiter ';');
+
+COMMIT;

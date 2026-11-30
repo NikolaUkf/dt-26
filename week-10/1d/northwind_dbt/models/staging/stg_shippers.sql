@@ -1,5 +1,5 @@
 SELECT
-    trim(id)::int as shipperid, 
-    trim(name) as shippername,
-    trim(phone) as phone
+    CAST(shipperid AS integer) AS shipper_id,
+    shippername                AS shipper_name,
+    phone
 FROM {{ source('bronze', 'shippers') }}

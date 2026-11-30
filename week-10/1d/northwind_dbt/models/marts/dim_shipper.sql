@@ -1,5 +1,2 @@
-SELECT
-    s.shipper_id,
-    s.shipper_name,
-    s.phone
-FROM {{ ref('stg_shippers') }} s
+SELECT shipper_id, shipper_name
+FROM {{ ref('stg_shippers') }}

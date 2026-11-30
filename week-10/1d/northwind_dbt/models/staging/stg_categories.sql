@@ -1,5 +1,5 @@
 SELECT
-    trim(id)::int as categoryid, 
-    trim(name) as categoryname,
-    trim(description) as description
+    CAST(categoryid AS integer) AS category_id,
+    categoryname                AS category_name,
+    description
 FROM {{ source('bronze', 'categories') }}

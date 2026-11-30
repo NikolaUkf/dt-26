@@ -1,8 +1,8 @@
 SELECT
-    trim(id)::int as productid, 
-    trim(name) as productname,
-    trim(supplierid)::int as supplierid,
-    trim(categoryid)::int as categoryid,
-    trim(unit) as unit,
-    trim(price)::numeric(10,2) as price
+    CAST(productid AS integer)  AS product_id,
+    productname                 AS product_name,
+    CAST(supplierid AS integer) AS supplier_id,
+    CAST(categoryid AS integer) AS category_id,
+    unit,
+    CAST(price AS numeric(10,2)) AS price
 FROM {{ source('bronze', 'products') }}

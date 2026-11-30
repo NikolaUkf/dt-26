@@ -1,7 +1,5 @@
 SELECT
-    e.employee_id,
-    e.first_name,
-    e.last_name,
-    e.first_name || ' ' || e.last_name AS full_name,
-    e.birth_date
-FROM {{ ref('stg_employees') }} e
+    employee_id,
+    first_name || ' ' || last_name AS employee_name,
+    birth_date
+FROM {{ ref('stg_employees') }}
