@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_users
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: occupation_name
+        tests: [not_null]
+      - name: education_name
+        tests: [not_null]
+
+  - name: dim_books
+    columns:
+      - name: isbn
+        tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: fact_ratings
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: isbn
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_books')
+                field: isbn
+      - name: date_day
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: rating
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
